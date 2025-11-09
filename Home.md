@@ -61,5 +61,5 @@ Une fois le problème identifié, il faut le corriger.
 
 * Expliquez les changements effectués pour rétablir l'état attendu du système.
 * Validez votre résolution :
-* * donnez les commandes à utiliser pour prouver que le bug est résolu.
-* * montrer une preuve (screenshot) que c'est bien le cas
+  * donnez les commandes à utiliser pour prouver que le bug est résolu.
+  * montrer une preuve (screenshot) que c'est bien le cas
