@@ -1,65 +1,97 @@
 
 
-## Consignes
-Ce template est destiné à vous aider à la rédaction d'un rapport de troubleshooting. La structure proposée vise à mettre en avant le raisonnement réalisé, et pas tant le résultat obtenu.
 
-En effet, l'important, dans l'apprentissage du troubleshooting, est d'appliquer une procédure systématique d'investigation reposant sur la collecte d'indices et sur la mise en avant des liens entre ces indices pour arriver à l'identification du problème. Un bug n'est pas résolu par la disparition du problème, mais bien par la compréhension profonde de ce qui s'est passé afin d'appliquer les corrections adéquates. Pour travailler spécifiquement cette démarche de recherche, nous vous recommandons fortement de ne pas consulter les fichiers de configuration avant d'avoir trouvé le bug. Cela vous permettra de vous focaliser sur les outils qui vous permettront d'analyser et observer le système.
-
-Pour utiliser ce template, vous pouvez soit "forker" le repository, soit copier/coller le contenu de cette page.
 
 # < Titre du travail >
 * Auteur(s) : Stéfan Troch
 * Date : 09/11/2025
 ## 1. Bug Report
-Un bug report permet à l'utilisateur de documenter un problème afin que ceux qui s'occuperont de le résoudre disposent de suffisamment d'informations pour pouvoir reproduire le bug dans leur propre environnement de test.
+Les employés et la direction de WoodyToys se plaignent de ne plus pouvoir consulter Internet suite à l'intervention d'un consultant sur le serveur DHCP
+Informations en ma possession :
+* machines sous ubuntu Debian version 20.04.
+* N’arrivent pas se connecter à internet suite à l'intervention d'un consultant sur le serveur DHCP
 
-Il doit donc contenir les informations suivantes :
-
-* Description du système sur lequel le bug s'est produit (quel OS dans quelle version, quel logiciel dans quelle version, etc.).
-* Les circonstances dans lesquelles le bug s'est produit (quelles étapes pour arriver au bug? Quels inputs?)
-* Le bug observé : description du résultat obtenu par rapport au résultat normalement attendu.
 ## 2. Collecte des symptômes
-Après la description du bug vient la phase d'enquête. Vous devez récolter un maximum d'indices pour faire la lumière sur le problème rencontré. Pour cela, à vous d'utiliser les bons outils !
+_Ces tests ont étés réalisés après avoir démarré les machines et lancé le serveur DHCP & le serveur DNS_
 
-Dans ce rapport, pour chaque outil utilisé :
+1.**Machine Direction** 💻 
+* ifconfig (ip 192.168.0.12)
+<img width="724" height="195" alt="image" src="https://github.com/user-attachments/assets/9b5ad581-2bda-489c-b8c7-a0bd9e982198" />
 
-* Nommez-le
-* Indiquez sur quelle machine (ou lien) vous l'utilisez, et avec quels paramètres
-* Indiquez quel serait le résultat que vous obtiendriez en situation normale (= output attendu)
-* Donnez l'output obtenu (screenshot ou output textuel selon les circonstances)
-* Indiquez ce que vous déduisez de cet output (comparaison output attendu/output obtenu + analyse)
-### Liste des outils :
-Dans le cadre de ce cours, vous devez autant que possible utiliser systématiquement :
 
-* Wireshark,
-* netstat,
-* les logs du/des services concernés
-Selon les cas, vous pourriez aussi utiliser :
+    * Resultat ok (on obtient bien un addresse ip du service DHCP) 👍 
 
-* ping,
-* traceroute,
-* ip a,
-* dig/nslookup,
-* affichage de fichiers systèmes,
-* nmap, ...
-Note : Au stade actuel, vous ne devez toujours pas aller examiner les fichiers de configuration. Ce sont vos déductions qui vous indiqueront où regarder dans les configs.
+
+* PING 1.1.1.1
+<img width="572" height="148" alt="image" src="https://github.com/user-attachments/assets/07e76390-0587-49af-aec5-91645e151b4e" />
+
+
+    * Resultat ok (Reply depuis le PING 1.1.1.1) 👍 
+
+
+* PING www.google.com
+<img width="610" height="43" alt="image" src="https://github.com/user-attachments/assets/c5b4ae45-c697-4f77-902a-965411d51c87" />
+
+
+    * On devrait avoir un reply mais la on a un Temporary failure in name resolution. 👎 
+
+2.**Machine DHCP** 💻 
+* Wireshark 🦈 
+<img width="602" height="519" alt="image" src="https://github.com/user-attachments/assets/0b2007b0-72ed-4d65-9fdc-0a4636e20c96" />
+
+
+    * Capture du message OFFER du serveur DHCP vers le poste Direction(IP = 192.168.0.12) (on distingue déjà l'erreur sur option Domain name server)
+
+
+2.**Machine resolver** 💻 
+* ifconfig
+<img width="741" height="64" alt="image" src="https://github.com/user-attachments/assets/1d63430a-053a-4bb3-8412-31541e7bdbc1" />
+
+
+    * adresse IP du serveur DNS : 192.168.0.2
+
+
+
+
+
+
 ## 3. Identification et description du problème
-Sur base de vos indices, vous devriez à présent arriver à comprendre le problème.
 
- 1. Décrivez et expliquez, sur base des indices récoltés, une hypothèse expliquant le bug observé. Il doit y avoir un lien clair entre les indices et l'hypothèse.
+ 1.**Hypothèse du problème rencontré** 
 
-Exemple fictif et non technique :
+* Sur base de mon analyse au point 2 j'ai pu constater que le serveur DHCP fonctionnait correctement.
+* commande ifconfig
+  * Mon poste direction reçoit bien une adresse ip 👍 
+* J'ai pu PING 1.1.1.1 
+  * Le réseau est donc bien connecté a internet (gateway ok) 👍 
+* PING www.google.com
+  * Temporary failure in name resolution 👎 
+    * Premier message d'erreur
+* Capture Wireshark
+  * Me permet de voir que l'adresse IP renseignée dans l option **domain-server-name** est erronée (192.168.0.1 et non 192.168.0.2)
+2. **Suspicion claire du problème rencontré**
+Apres cette analyse je peux donc suspecter une erreur dans le fichier config 💯 
 
-* Mon "bug" est la disparition du chocolat de l'armoire à friandise alors qu'il y avait une tablette complète une heure plus tôt.
-* J'investigue et récolte un indice : mon fils a du chocolat sur le visage
-* Hypothèse : mon fils a mangé le chocolat.
-Il y a bien un lien clair entre l'indice observé et l'hypothèse.
-
-2. Votre hypothèse devrait vous indiquer une erreur probable dans les configurations. Allez à présent vérifier dans les fichiers de configuration si elle est correcte.
 ## 4. Proposition de solution
-Une fois le problème identifié, il faut le corriger.
+1. modifier le fichier config DHCP (le corriger)
+<img width="599" height="217" alt="image" src="https://github.com/user-attachments/assets/c0284bbc-63a6-4bee-bd6f-5761b605fdaa" />
 
-* Expliquez les changements effectués pour rétablir l'état attendu du système.
-* Validez votre résolution :
-  * donnez les commandes à utiliser pour prouver que le bug est résolu.
-  * montrer une preuve (screenshot) que c'est bien le cas
+
+    * modifier le fichier (commande nano /etc/dhcp/dhcpd.conf
+    * identifier l'id du processus dhcpd
+    * kill le processus dhcpd (via son id)
+    * relancer le serveur dhcpd (commande dhcpd)
+
+2. Release les adresses IP des machines (et ainsi récupérer la bonne adresse IP du serveur DNS)
+* Machine Direction 💻 
+<img width="697" height="417" alt="image" src="https://github.com/user-attachments/assets/1a53a60b-84a4-499e-b720-1dfea492b71d" />
+* Machine Atelier 💻 
+<img width="779" height="461" alt="image" src="https://github.com/user-attachments/assets/5914db28-3720-4aa1-aab7-ac0b2035e9e8" />
+
+
+    * release l'adresse IP
+    * demander une nouvelle adresse IP au serveur DHCP
+    * PING www.google.com pour la machine Direction
+    * PING www.ephec.be  pour la machine Atelier
+
+PS : lors du test de résolution sur la machine Direction, je n'avais pas relancé le serveur DNS. (c'est pourquoi on a une erreur lors du premier test de PING)
