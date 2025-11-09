@@ -59,7 +59,7 @@ Il y a bien un lien clair entre l'indice observé et l'hypothèse.
 ## 4. Proposition de solution
 Une fois le problème identifié, il faut le corriger.
 
-*Expliquez les changements effectués pour rétablir l'état attendu du système.
+* Expliquez les changements effectués pour rétablir l'état attendu du système.
 * Validez votre résolution :
 * * donnez les commandes à utiliser pour prouver que le bug est résolu.
 * * montrer une preuve (screenshot) que c'est bien le cas
