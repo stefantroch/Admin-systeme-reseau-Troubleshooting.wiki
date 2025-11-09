@@ -8,8 +8,8 @@ En effet, l'important, dans l'apprentissage du troubleshooting, est d'appliquer 
 Pour utiliser ce template, vous pouvez soit "forker" le repository, soit copier/coller le contenu de cette page.
 
 # < Titre du travail >
-* Auteur(s) :
-* Date :
+* Auteur(s) : Stéfan Troch
+* Date : 09/11/2025
 # 1. Bug Report
 Un bug report permet à l'utilisateur de documenter un problème afin que ceux qui s'occuperont de le résoudre disposent de suffisamment d'informations pour pouvoir reproduire le bug dans leur propre environnement de test.
 
@@ -28,7 +28,7 @@ Dans ce rapport, pour chaque outil utilisé :
 * Indiquez quel serait le résultat que vous obtiendriez en situation normale (= output attendu)
 * Donnez l'output obtenu (screenshot ou output textuel selon les circonstances)
 * Indiquez ce que vous déduisez de cet output (comparaison output attendu/output obtenu + analyse)
-## Liste des outils :
+### Liste des outils :
 Dans le cadre de ce cours, vous devez autant que possible utiliser systématiquement :
 
 * Wireshark,
