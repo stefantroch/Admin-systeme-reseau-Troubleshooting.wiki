@@ -77,7 +77,7 @@ Apres cette analyse je peux donc suspecter une erreur dans le fichier config ðŸ’
 <img width="599" height="217" alt="image" src="https://github.com/user-attachments/assets/c0284bbc-63a6-4bee-bd6f-5761b605fdaa" />
 
 
-    * modifier le fichier (commande nano /etc/dhcp/dhcpd.conf
+    * modifier le fichier (commande nano /etc/dhcp/dhcpd.conf)
     * identifier l'id du processus dhcpd
     * kill le processus dhcpd (via son id)
     * relancer le serveur dhcpd (commande dhcpd)
