@@ -43,7 +43,7 @@ _Ces tests ont étés réalisés après avoir démarré les machines et lancé l
     * Capture du message OFFER du serveur DHCP vers le poste Direction(IP = 192.168.0.12) (on distingue déjà l'erreur sur option Domain name server)
 
 
-2.**Machine resolver** 💻 
+3.**Machine resolver** 💻 
 * ifconfig
 <img width="741" height="64" alt="image" src="https://github.com/user-attachments/assets/1d63430a-053a-4bb3-8412-31541e7bdbc1" />
 
