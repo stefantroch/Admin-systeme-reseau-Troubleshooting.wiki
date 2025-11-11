@@ -2,7 +2,7 @@
 
 
 
-# < Titre du travail >
+# < Troubleshooting n°1 - DHCP - Exercice n°1 >
 * Auteur(s) : Stéfan Troch
 * Date : 09/11/2025
 ## 1. Bug Report
@@ -85,6 +85,7 @@ Apres cette analyse je peux donc suspecter une erreur dans le fichier config �
 2. Release les adresses IP des machines (et ainsi récupérer la bonne adresse IP du serveur DNS)
 * Machine Direction 💻 
 <img width="697" height="417" alt="image" src="https://github.com/user-attachments/assets/1a53a60b-84a4-499e-b720-1dfea492b71d" />
+
 * Machine Atelier 💻 
 <img width="779" height="461" alt="image" src="https://github.com/user-attachments/assets/5914db28-3720-4aa1-aab7-ac0b2035e9e8" />
 
