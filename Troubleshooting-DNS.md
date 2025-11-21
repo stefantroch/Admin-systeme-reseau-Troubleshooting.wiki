@@ -6,10 +6,7 @@
 * Auteur(s) : Stéfan Troch
 * Date : 09/11/2025
 ## 1. Bug Report
-Les employés et la direction de WoodyToys se plaignent de ne plus pouvoir consulter Internet suite à l'intervention d'un consultant sur le serveur DHCP
-Informations en ma possession :
-* machines sous ubuntu Debian version 20.04.
-* N’arrivent pas se connecter à internet suite à l'intervention d'un consultant sur le serveur DHCP
+le directeur se plaint de problèmes de connexion Internet ou d'accès aux services de l'entreprise.  A vous d'analyser la situation, de collecter les symptômes pour comprendre le problème puis de corriger les configurations.  
 
 ## 2. Collecte des symptômes
 _Ces tests ont étés réalisés après avoir démarré les machines et lancé le serveur DHCP & le serveur DNS_
