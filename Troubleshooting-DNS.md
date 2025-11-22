@@ -11,97 +11,72 @@
 Le directeur se plaint de problèmes de connexion internet ou d'accès aux services de l'entreprise.
 Problématique assez vaste, nous allons procéder a une collecte de symptôme assez vaste.
 Description des différents systèmes:
- * Le système est composé de 
-    ** 2 machines utilisateur ( direction & atelier)
-    ** Un routeur 
-    ** Un switch
-    ** Un serveur DHCP
-    ** Un Resolveur DNS
-    ** Un serveur SOA
-    ** un serveur web
-    ** Un serveur mail
+ ### Le système est composé de : 
+* 2 machines utilisateur : 
+    * direction ` ip : dynamique (DHCP)`
+    * atelier ` ip : dynamique (DHCP)`
+* Un routeur ` ip : 192.168.0.254`
+* Un switch 
+* Un serveur DHCP ` ip : 192.168.0.1`
+* Un Resolveur DNS ` ip : 192.168.0.2`
+* Un serveur SOA ` ip : 192.168.0.3`
+* un serveur web ` ip : 192.168.0.4`
+* Un serveur mail ` ip : 192.168.0.5`
 
  * Toutes les machines sont sous Ubuntu Debian version 20.04.
  * 
 
 
 ## 2. Collecte des symptômes
-_Ces tests ont étés réalisés après avoir démarré les machines et lancé le serveur DHCP & le serveur DNS_
+Ces tests ont étés réalisés après avoir démarré les machines et lancé les différents services (DHCP, resolveur DNS & SOA)
+La collecte de symptômes reprend les différentes commandes afin d'identifier l'origine du problème décrit par le directeur de l'entreprise.
 
 1.**Machine Direction** 💻 
-* ifconfig
+* obtention de l'adresse ip
+    * Resultat obtenu : `192.168.0.12/24`
+    * Résultat ok 👍 Obtention de l'adresse ip
+* Ping `1.1.1.1`
+    * Résulat obtenu : `4 bytes from 1.1.1.1: icmp_seq=1 ttl=127 time=21.6 ms`
+    * Résultat ok 👍 Connection internet ok.
+* Ping `www.google.com` & `www.ephec.be`
+    * Résulat obtenu : `64 bytes from 172.217.23.196: icmp_seq=1 ttl=127 time=18.9 ms` & `64 bytes from linweb167.webhosting.be (185.162.31.218): icmp_seq=1 ttl=127 time=12.6 ms
+`
+    * Résultat ok 👍 Résolution de nom vers internet ok.
 
 
+* Ping `www.woodytoys.lab`
+    * Problème de résolution locale de nom. (Lors de ces différents tests, j'analyse les logs des machines DNS. (le résolveur DNS affiche des logs, le SOA non).
+<img width="536" height="47" alt="image" src="https://github.com/user-attachments/assets/f6e00fd7-0ba9-4445-b8c1-c1cb17862b37" /> 
+<img width="954" height="260" alt="image" src="https://github.com/user-attachments/assets/57eab998-cfb9-49a8-8479-047a4925c25b" />
 
-    * Resultat 
-
-
-* PING 1.1.1.1
-
-
-
-
-
-
-   
-
-2.**Machine DHCP** 💻 
-* Wireshark 🦈 
-
-
-
-    * Capture 
-
-
-3.**Machine resolver** 💻 
-* ifconfig
-
-
-    * adre
-
-
-
+* Utilisation de dig `dig wwww.woodytoys.lab`
+    * Résolution étrange, pas d'adresse IP locale & status NXDOMAIN  & Wireshark 🦈  nous montre que le resolveur interroge un serveur Racine
+<img width="811" height="289" alt="image" src="https://github.com/user-attachments/assets/822c726b-6f41-4638-9166-29768e96af69" />
+<img width="561" height="198" alt="image" src="https://github.com/user-attachments/assets/87b577c5-71aa-4af6-9a84-c44b2c55a4c6" />
+* Utilisation de dig `dig @192.168.0.3 www.woodytoys.lab`
+    * Résolution correcte de ce dig 👍 
+<img width="616" height="66" alt="image" src="https://github.com/user-attachments/assets/bdbe7974-cb5c-4f38-9a70-c5627205e8b3" />
+<img width="613" height="197" alt="image" src="https://github.com/user-attachments/assets/4751d1e8-8d6c-4015-97d1-7657799509eb" />
 
 
 
 ## 3. Identification et description du problème
 
  1.**Hypothèse du problème rencontré** 
-
-* Sur base de mon analyse au point 2 j'ai pu constater que le serveur DHCP fonctionnait correctement.
-* commande ifconfig
-  * Mon poste direction reçoit bien une adresse ip 👍 
-* J'ai pu PING 1.1.1.1 
-  * Le réseau est donc bien connecté a internet (gateway ok) 👍 
-* PING www.google.com
-  * Temporary failure in name resolution 👎 
-    * Premier message d'erreur
-* Capture Wireshark
-  * Me permet de voir que l'adresse IP renseignée dans l option **domain-server-name** est erronée (192.168.0.1 et non 192.168.0.2)
+Sur base des différents tests réalisés sur la machine direction j'ai pu constater que : 
+* La connexion internet fonctionne correctement
+* Interroger le résolveur DNS pour une requête externe fonctionne correctement
+* Interroger le résolveur DNS pour une requête interne nous renvoie vers un serveur racine
+* interroger directement le serveur SOA fonctionne correctement
 2. **Suspicion claire du problème rencontré**
-Apres cette analyse je peux donc suspecter une erreur dans le fichier config 💯 
+Apres cette analyse je peux donc suspecter une erreur dans le fichier named du résolveur. En effet lorsque nous tentons une résolution de nom de domaine en passant vers le résolveur, nous constations dans les logs & Wireshark que le résolveur n'interroge jamais le serveur SOA du domaine woodytoys.lab 
 
 ## 4. Proposition de solution
-1. modifier le fichier config DHCP (le corriger)
-<img width="599" height="217" alt="image" src="https://github.com/user-attachments/assets/c0284bbc-63a6-4bee-bd6f-5761b605fdaa" />
+1. modifier le fichier config named du résolveur (le corriger)
+<img width="382" height="175" alt="image" src="https://github.com/user-attachments/assets/821ca41a-9a23-42df-8f9b-53a59bfabda8" />
+
+voici le résultat de wireshark apres la correction du fichier : 
+<img width="1129" height="402" alt="image" src="https://github.com/user-attachments/assets/9d073ed4-d24f-490d-9060-bcf6e42c30db" />
+<img width="820" height="575" alt="image" src="https://github.com/user-attachments/assets/9fb63a5d-40c2-47b0-b187-e6fd6d15be46" />
 
 
-    * modifier le fichier (commande nano /etc/dhcp/dhcpd.conf)
-    * identifier l'id du processus dhcpd
-    * kill le processus dhcpd (via son id)
-    * relancer le serveur dhcpd (commande dhcpd)
-
-2. Release les adresses IP des machines (et ainsi récupérer la bonne adresse IP du serveur DNS)
-* Machine Direction 💻 
-<img width="697" height="417" alt="image" src="https://github.com/user-attachments/assets/1a53a60b-84a4-499e-b720-1dfea492b71d" />
-
-* Machine Atelier 💻 
-<img width="779" height="461" alt="image" src="https://github.com/user-attachments/assets/5914db28-3720-4aa1-aab7-ac0b2035e9e8" />
-
-
-    * release l'adresse IP
-    * demander une nouvelle adresse IP au serveur DHCP
-    * PING www.google.com pour la machine Direction
-    * PING www.ephec.be  pour la machine Atelier
-
-PS : lors du test de résolution sur la machine Direction, je n'avais pas relancé le serveur DNS. (c'est pourquoi on a une erreur lors du premier test de PING)
