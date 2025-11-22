@@ -24,11 +24,11 @@ Description des différents systèmes:
 * Un serveur mail ` ip : 192.168.0.5`
 
  * Toutes les machines sont sous Ubuntu Debian version 20.04.
- * 
 
 
 ## 2. Collecte des symptômes
-Ces tests ont étés réalisés après avoir démarré les machines et lancé les différents services (DHCP, resolveur DNS & SOA)
+
+Ces tests ont étés réalisés après avoir démarré les machines et lancé les différents services (DHCP, résolveur DNS & SOA)
 La collecte de symptômes reprend les différentes commandes afin d'identifier l'origine du problème décrit par le directeur de l'entreprise.
 
 1.**Machine Direction** 💻 
@@ -50,11 +50,13 @@ La collecte de symptômes reprend les différentes commandes afin d'identifier l
 <img width="954" height="260" alt="image" src="https://github.com/user-attachments/assets/57eab998-cfb9-49a8-8479-047a4925c25b" />
 
 * Utilisation de dig `dig wwww.woodytoys.lab`
-    * Résolution étrange, pas d'adresse IP locale & status NXDOMAIN  & Wireshark 🦈  nous montre que le resolveur interroge un serveur Racine
+    * Résolution étrange, pas d'adresse IP locale & status NXDOMAIN & Wireshark 🦈  nous montre que le résolveur interroge un serveur Racine.
 <img width="811" height="289" alt="image" src="https://github.com/user-attachments/assets/822c726b-6f41-4638-9166-29768e96af69" />
 <img width="561" height="198" alt="image" src="https://github.com/user-attachments/assets/87b577c5-71aa-4af6-9a84-c44b2c55a4c6" />
+
 * Utilisation de dig `dig @192.168.0.3 www.woodytoys.lab`
     * Résolution correcte de ce dig 👍 
+
 <img width="616" height="66" alt="image" src="https://github.com/user-attachments/assets/bdbe7974-cb5c-4f38-9a70-c5627205e8b3" />
 <img width="613" height="197" alt="image" src="https://github.com/user-attachments/assets/4751d1e8-8d6c-4015-97d1-7657799509eb" />
 
@@ -68,8 +70,10 @@ Sur base des différents tests réalisés sur la machine direction j'ai pu const
 * Interroger le résolveur DNS pour une requête externe fonctionne correctement
 * Interroger le résolveur DNS pour une requête interne nous renvoie vers un serveur racine
 * interroger directement le serveur SOA fonctionne correctement
+
 2. **Suspicion claire du problème rencontré**
-Apres cette analyse je peux donc suspecter une erreur dans le fichier named du résolveur. En effet lorsque nous tentons une résolution de nom de domaine en passant vers le résolveur, nous constations dans les logs & Wireshark que le résolveur n'interroge jamais le serveur SOA du domaine woodytoys.lab 
+
+Apres cette analyse je peux donc suspecter une erreur dans le fichier **named **du résolveur. En effet lorsque nous tentons une résolution de nom de domaine interne en passant par le résolveur, nous constations dans les logs & Wireshark que le résolveur n'interroge jamais le serveur SOA du domaine **woodytoys.lab **
 
 ## 4. Proposition de solution
 1. modifier le fichier config named du résolveur (le corriger)
@@ -78,5 +82,21 @@ Apres cette analyse je peux donc suspecter une erreur dans le fichier named du r
 voici le résultat de wireshark apres la correction du fichier : 
 <img width="1129" height="402" alt="image" src="https://github.com/user-attachments/assets/9d073ed4-d24f-490d-9060-bcf6e42c30db" />
 <img width="820" height="575" alt="image" src="https://github.com/user-attachments/assets/9fb63a5d-40c2-47b0-b187-e6fd6d15be46" />
+
+
+## 5. Et si on allait un peu plus loin ?
+Lors de mes tests je me suis rendu compte que me couplage du DHCP et du SOA n'est pas actif. Il est donc difficile lors des tests d'avoir des réponses claires lors que l'on essaie de `dig` les 2 machines utilisateurs l'une vers l'autre.
+Nous obtenons la réponse suivante :
+
+<img width="806" height="385" alt="image" src="https://github.com/user-attachments/assets/1d48dfdd-a8c6-44df-89cd-2e70c59eed31" />
+
+ Le serveur nous renvoie donc un réponse où il explique le domaine sur lequel il a autorité et la machine n'est pas présente dans son domaine.
+
+Apres l'ajout de la **clé rndc ** et la modification des fichiers de configurations **"named"** du SOA et du fichier **"dhcp"** du DHCP voici le résultat qu'on obtient : 
+<img width="780" height="365" alt="image" src="https://github.com/user-attachments/assets/9abc7a1f-6ac2-45de-8800-fcb1e19eba5c" />
+
+
+
+
 
 
