@@ -2,11 +2,28 @@
 
 
 
-# < Troubleshooting n°1 - DHCP - Exercice n°1 >
+# < Troubleshooting n°2 - DNS- Situation n°3 >
 * Auteur(s) : Stéfan Troch
-* Date : 09/11/2025
+* Date : 22/11/2025
 ## 1. Bug Report
-le directeur se plaint de problèmes de connexion Internet ou d'accès aux services de l'entreprise.  A vous d'analyser la situation, de collecter les symptômes pour comprendre le problème puis de corriger les configurations.  
+
+
+Le directeur se plaint de problèmes de connexion internet ou d'accès aux services de l'entreprise.
+Problématique assez vaste, nous allons procéder a une collecte de symptôme assez vaste.
+Description des différents systèmes:
+ * Le système est composé de 
+    ** 2 machines utilisateur ( direction & atelier)
+    ** Un routeur 
+    ** Un switch
+    ** Un serveur DHCP
+    ** Un Resolveur DNS
+    ** Un serveur SOA
+    ** un serveur web
+    ** Un serveur mail
+
+ * Toutes les machines sont sous Ubuntu Debian version 20.04.
+ * 
+
 
 ## 2. Collecte des symptômes
 _Ces tests ont étés réalisés après avoir démarré les machines et lancé le serveur DHCP & le serveur DNS_
