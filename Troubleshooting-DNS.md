@@ -65,6 +65,7 @@ La collecte de symptômes reprend les différentes commandes afin d'identifier l
 ## 3. Identification et description du problème
 
  1.**Hypothèse du problème rencontré** 
+
 Sur base des différents tests réalisés sur la machine direction j'ai pu constater que : 
 * La connexion internet fonctionne correctement
 * Interroger le résolveur DNS pour une requête externe fonctionne correctement
@@ -73,7 +74,7 @@ Sur base des différents tests réalisés sur la machine direction j'ai pu const
 
 2. **Suspicion claire du problème rencontré**
 
-Apres cette analyse je peux donc suspecter une erreur dans le fichier **named **du résolveur. En effet lorsque nous tentons une résolution de nom de domaine interne en passant par le résolveur, nous constations dans les logs & Wireshark que le résolveur n'interroge jamais le serveur SOA du domaine **woodytoys.lab **
+Apres cette analyse je peux donc suspecter une erreur dans le fichier **named** du résolveur. En effet lorsque nous tentons une résolution de nom de domaine interne en passant par le résolveur, nous constations dans les logs & Wireshark que le résolveur n'interroge jamais le serveur SOA du domaine **woodytoys.lab**
 
 ## 4. Proposition de solution
 1. modifier le fichier config named du résolveur (le corriger)
@@ -92,7 +93,7 @@ Nous obtenons la réponse suivante :
 
  Le serveur nous renvoie donc un réponse où il explique le domaine sur lequel il a autorité et la machine n'est pas présente dans son domaine.
 
-Apres l'ajout de la **clé rndc ** et la modification des fichiers de configurations **"named"** du SOA et du fichier **"dhcp"** du DHCP voici le résultat qu'on obtient : 
+Apres l'ajout de la **clé rndc** et la modification des fichiers de configurations **"named"** du SOA et du fichier **"dhcp"** du DHCP voici le résultat qu'on obtient : 
 <img width="780" height="365" alt="image" src="https://github.com/user-attachments/assets/9abc7a1f-6ac2-45de-8800-fcb1e19eba5c" />
 
 
