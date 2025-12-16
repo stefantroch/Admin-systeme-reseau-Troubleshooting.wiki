@@ -30,7 +30,7 @@ Ces tests ont étés réalisés après avoir démarré les machines et lancé le
 La collecte de symptômes reprend les différentes commandes afin d'identifier l'origine du problème décrit par le directeur de l'entreprise.
 
 
-1.**Serveur Mail**
+1.**Serveur Mail** 🗄️
 * commande `netstat`
     * Résultat obtenu : 
 ```python
@@ -46,7 +46,7 @@ tcp6       0      0 :::143                  :::*                    LISTEN      
 ```
 Le serveur mail écoute bien sur les ports 25, 110 & 143.
 
-1.**Machine Direction** 💻 
+2.**Machine Direction** 💻 
 * obtention de l'adresse ip
     * Resultat obtenu : `192.168.0.11/24`
     * Résultat ok 👍 Obtention de l'adresse ip
@@ -72,6 +72,7 @@ rtt min/avg/max/mdev = 0.586/1.007/1.429/0.421 ms
 ```
 
     * Résultat ok 👍 Connection internet ok.
+
 * dig ´mail.woodytoys.lab´
     * Résulat obtenu : 
 ```python
@@ -124,7 +125,7 @@ Nous allons maintenant effectuer quelques test du coté du serveur:
 
 Serveur Mail : 
 
-* Vérification du contenu de passwd : 
+* Vérification du contenu de `etc/passwd` : 
 ```
 toto:x:1000:1000:,,,:/home/toto:/bin/bash
 tutu:x:1001:1001:,,,:/home/tutu:/bin/bash
