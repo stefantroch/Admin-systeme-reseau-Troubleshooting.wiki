@@ -2,9 +2,9 @@
 
 
 
-# < Troubleshooting n°2 - DNS- Situation n°3 >
+# < Troubleshooting n°2 - Mail- Situation n°1 >
 * Auteur(s) : Stéfan Troch
-* Date : 22/11/2025
+* Date : 16/12/2025
 ## 1. Bug Report
 Symptôme : Les employés savent consulter leurs emails via mutt, mais n'arrivent pas à en envoyer.
 Les employés sont sur les machines Direction (toto) & Atelier (tutu).  
