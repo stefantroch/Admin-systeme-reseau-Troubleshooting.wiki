@@ -5,6 +5,7 @@
 # < Troubleshooting n°2 - Mail- Situation n°1 >
 * Auteur(s) : Stéfan Troch
 * Date : 16/12/2025
+* Utilisation de l'IA: Non. Les slides du cours ainsi que la doc Postfix m'a permis de résoudre ce troubleshooting.
 ## 1. Bug Report
 Symptôme : Les employés savent consulter leurs emails via mutt, mais n'arrivent pas à en envoyer.
 Les employés sont sur les machines Direction (toto) & Atelier (tutu).  
@@ -22,6 +23,10 @@ Description des différents systèmes:
 * Un serveur mail ` ip : 192.168.0.5`
 
  * Toutes les machines sont sous Ubuntu Debian version 20.04.
+Voici un schéma du système:
+
+<img width="775" height="636" alt="image" src="https://github.com/user-attachments/assets/5f65ca50-526f-4e25-a212-e6b81ce4cdb1" />
+
 
 
 ## 2. Collecte des symptômes
@@ -196,8 +201,47 @@ voici le résultat de wireshark apres la correction du fichier :
 <img width="795" height="92" alt="image" src="https://github.com/user-attachments/assets/b2632624-f110-447a-9ebc-e45ec7741127" />
 
 
+## 5. Et si on allait un peu plus loin?
+
+Lors de mes tests, j'aime bien aussi vérfier ce qui existe dans la configuration et ce qu'il pourrait manquer.
+
+J'ai pu constater que le couplage DHCP et SOA est actif (en cas de DHCP, le SOA se met dynamiquement à jour).
+
+Par contre le serveur mail n'a pas de resolv.conf. Lors de mes tests Telnet, j'ai utilisé l'adresse IP de la machine et non son nom 
+
+```
+root@mail:/# telnet mail.woodytoys.lab 25
+telnet: could not resolve mail.woodytoys.lab/25: Temporary failure in name resolution
+```
+
+Je trouvais ça interessant que le serveur mail puisse au moins avoir le nameserver renseigné dans son resolv.conf
+<img width="838" height="160" alt="image" src="https://github.com/user-attachments/assets/80120f5d-4d35-47c2-a9b4-cb3c1e641c75" />
+```
+root@mail:/etc# telnet mail.woodytoys.lab 25
+Trying 192.168.0.5...
+Connected to mail.woodytoys.lab.
+Escape character is '^]'.
+220 mail.woodytoys.lab ESMTP Postfix
+HELO mail.woodytoys.lab
+250 mail.woodytoys.lab
+MAIL FROM: toto
+250 2.1.0 Ok
+RCPT TO: tutu
+250 2.1.5 Ok
+DATA
+354 End data with <CR><LF>.<CR><LF>
+Hello Tutu, figures toi, je viens de resoudre le probleme de resolveur que rencontrait le serveur mail !
+.
+250 2.0.0 Ok: queued as 7C599CB3F2
+QUIT
+221 2.0.0 Bye
+Connection closed by foreign host.
+root@mail:/etc# 
+
+```
+<img width="850" height="308" alt="image" src="https://github.com/user-attachments/assets/cd6ff5a9-c5b6-44b4-86ff-7c1e0fd063b4" />
 
 
 
-
+Ce qui clôture ce troubleshooting.
 
