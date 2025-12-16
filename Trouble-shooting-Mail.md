@@ -149,7 +149,7 @@ Continuons l'enquête...
 
 jetons un coup d'oeil dans les logs : 
 
-´cat postfix.log´
+`cat postfix.log`
 
 ```
 Dec 15 14:08:26 mail postfix/smtpd[1008]: NOQUEUE: reject: RCPT from unknown[192.168.0.5]: 554 5.7.1 <tutu>: Recipient address rejected: Access denied; from=<toto> to=<tutu> proto=SMTP helo=<192.168.0.5>
@@ -181,7 +181,9 @@ Sur base des différents tests réalisés sur le serveur mail j'ai pu constater 
 
 2. **Suspicion claire du problème rencontré**
 
-Apres cette analyse je peux donc suspecter une erreur dans le fichier **main.cf** du serveur mail. en effet lors du dernier test nous avons pu observer via la commande `postconf mynetworks` que le réseau renseigné était celui ci : ´´´ mynetworks = 182.168.0.0/24 127.0.0.0/8 [::1]/128 ´´´
+Apres cette analyse je peux donc suspecter une erreur dans le fichier **main.cf** du serveur mail. 
+En effet lors du dernier test nous avons pu observer via la commande `postconf mynetworks` que le réseau renseigné était celui ci :
+```mynetworks = 182.168.0.0/24 127.0.0.0/8 [::1]/128 ```
 
 ## 4. Proposition de solution
 1. modifier le fichier config **main.cf** du résolveur (le corriger)
