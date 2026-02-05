@@ -48,18 +48,19 @@ il propose meme de tenter quelque chose de plus ambitieux...
 
 ### 1.2.  Observer un container
 
+<img width="913" height="52" alt="image" src="https://github.com/user-attachments/assets/142f0d82-1cec-4b58-ad33-dc9f37e848f3" />
 
 Retrouvez les informations suivantes sur le container lancé précédemment : 
-1. Quel est son identifiant ? 
-2. Quel est son nom ? 
-3. Quel est son état ? 
-4. Quel est le nom de son image?  Avez-vous vu au point 1.1. d''où cette image provenait?  
-5. Quelle commande le container a-t-il exécuté? 
+1. Quel est son identifiant ? 8de50f08c72e
+2. Quel est son nom ? magical_borg
+3. Quel est son état ? Exited (je le fais en plusieurs jours)
+4. Quel est le nom de son image?  Avez-vous vu au point 1.1. d''où cette image provenait?  hello-world Docker hub
+5. Quelle commande le container a-t-il exécuté? /hello
 6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique? 
 
 ### 1.3. Les images 
 
-1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant? 
+1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant? nom image (si elle est a jour, :latest) disk usage, content size et si elle est en utlisation
 2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique.  
 3. Essayez de trouver la commande qui vous permettra de supprimer cette image.  C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque! 
 
@@ -67,8 +68,8 @@ Retrouvez les informations suivantes sur le container lancé précédemment :
 
 ### 2.1. Interagir avec un container
 
-1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? 
-2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci? 
+1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? i = interactive t = tty terminal ca permet de lancer un terminal et de savoir le manipuler (entrer des ocmmandes)
+2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci? run
 3. Dans le container, quels sont les processus présents?  Et leurs PIDs? 
 4. Avec quel utilisateur êtes-vous loggé? 
 5. Votre container a-t'il accès à Internet?  Qui est son résolveur? 
