@@ -1,5 +1,5 @@
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  >Troch Stéfan
+Date de réalisation : 08-02-2026
 
 
 ## 1. Premier container
@@ -51,51 +51,66 @@ il propose meme de tenter quelque chose de plus ambitieux...
 <img width="913" height="52" alt="image" src="https://github.com/user-attachments/assets/142f0d82-1cec-4b58-ad33-dc9f37e848f3" />
 
 Retrouvez les informations suivantes sur le container lancé précédemment : 
-1. Quel est son identifiant ? 8de50f08c72e
-2. Quel est son nom ? magical_borg
-3. Quel est son état ? Exited (je le fais en plusieurs jours)
-4. Quel est le nom de son image?  Avez-vous vu au point 1.1. d''où cette image provenait?  hello-world Docker hub
-5. Quelle commande le container a-t-il exécuté? /hello
+1. Quel est son identifiant ? ```8de50f08c72e```
+2. Quel est son nom ? ```magical_borg```
+3. Quel est son état ? ```Exited (je le fais en plusieurs jours)```
+4. Quel est le nom de son image?  
+Avez-vous vu au point 1.1. d''où cette image provenait?  ```hello-world``` ```Docker hub```
+5. Quelle commande le container a-t-il exécuté? ```/hello```
 6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique? 
-
+```non```
 ### 1.3. Les images 
 
-1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant? nom image (si elle est a jour, :latest) disk usage, content size et si elle est en utlisation
+1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant? ```nom image (si elle est a jour, :latest); disk usage; content size et si elle est en utlisation```
 2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique.  
-3. Essayez de trouver la commande qui vous permettra de supprimer cette image.  C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque! 
+3. Essayez de trouver la commande qui vous permettra de supprimer cette image.  C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque! ```PS docker container image rm <nom_container>```
 
 ## 2. Utiliser un container
 
 ### 2.1. Interagir avec un container
 
-1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? i = interactive t = tty terminal ca permet de lancer un terminal et de savoir le manipuler (entrer des ocmmandes)
-2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci? run
-3. Dans le container, quels sont les processus présents?  Et leurs PIDs? 
-4. Avec quel utilisateur êtes-vous loggé? 
-5. Votre container a-t'il accès à Internet?  Qui est son résolveur? 
+1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? ``` i = interactive t = tty terminal ca permet de lancer un terminal et de savoir le manipuler (entrer des commandes)```
+2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci? ```"bash"```
+3. Dans le container, quels sont les processus présents?  Et leurs PIDs? ```root@e2ba5c4eb3cf:/# ps
+  PID TTY          TIME CMD
+    1 pts/0    00:00:00 bash
+   10 pts/0    00:00:00 ps ```
+
+4. Avec quel utilisateur êtes-vous loggé? ```root```
+5. Votre container a-t'il accès à Internet?  Qui est son résolveur? ``` oui 
+root@e2ba5c4eb3cf:/# ip route
+default via 172.17.0.1 dev eth0
+172.17.0.0/16 dev eth0 proto kernel scope link src 172.17.0.2```
 
 ### 2.2. Inspecter un container
 
 
 1. Chaque container dispose d'une interface réseau.  Quelle est l'adresse **IP** de l'interface de votre container? 
-2.  Votre container a-t'il des **ports** ouverts?  
 
+```
+ eth0@if9 : **172.17.0.2/16 brd 172.17.255.255**
+```
+
+2.  Votre container a-t'il des **ports** ouverts?  
+```root@e2ba5c4eb3cf:/# netstat -nltpu
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name
+```
 
 ### 2.3. Faire tourner un service dans un container
 
 
 
 - Qu'avez-vous observé au niveau des "ports" ?  Expliquez et illustrez votre réponse avec des screenshots. 
-
+```Lorsqu'on défini les ports via la dernière commande, on lie le serveur au localhost de la machine hôte (80:80)```
 
 ## 3. Construire des images
-
+```fait```
 ### 3.1. Figer un container 
-
+```fait```
 
 ### 3.2. Créer une image sur base d'un Dockerfile
-
-
+```fait```
 ## Exercices récapitulatifs
 
 Documentez ici la réalisation des exercices, via des explications et des snapshots. 
