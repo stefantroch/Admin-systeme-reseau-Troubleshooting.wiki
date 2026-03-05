@@ -33,7 +33,57 @@ Documentez les commandes importantes de cette section.
 ## 3. Docker-compose
 
 1. Qu'avez-vous observé lors de cette première expérience avec Docker Compose ?  Faites un court bilan sur base de screenshots. 
+<img width="1232" height="1302" alt="image" src="https://github.com/user-attachments/assets/56599862-f707-4b35-99f6-a8263dfdb428" />
+
+
 2. Documentez les commandes importantes. 
+
+> docker compose up : creer ce que contient le yaml
+
+>dcoker compose down : stop
+
+> Banger : docker compose up -d 
+
+<img width="1252" height="131" alt="image" src="https://github.com/user-attachments/assets/d84a06e8-b0c6-42ad-a0e2-93b4efc78048" />
+
+
+Exemple fichier yaml
+
+```
+version: "3"
+name: tp2
+services:
+  web1:
+    image: custom-nginx  
+    ports:
+      - 80:80    
+    networks:
+      - my-net  
+    volumes: 
+      - web-volume:/usr/share/nginx/html/
+  web2: 
+    image: custom-nginx
+    ports:
+      - 81:80
+    volumes:
+      - web-volume:/usr/share/nginx/html/
+    networks:
+      - my-net
+volumes:
+  web-volume:
+
+networks:
+  my-net: 
+    driver: bridge 
+    ipam: 
+      config: 
+        - subnet: 10.0.1.0/24
+
+
+```
+
+<img width="751" height="182" alt="image" src="https://github.com/user-attachments/assets/c90951f8-8779-4d2c-83b7-34d2d7d31874" />
+
 
 ## 4. Exercices récapitulatifs
 
