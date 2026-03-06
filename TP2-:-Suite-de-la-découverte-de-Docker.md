@@ -91,6 +91,10 @@ networks:
 
  Votre infrastructure est-elle conforme à ce qui était attendu?  Comment avez-vous pu la valider?  Donnez les commandes utilisées et illustrez le résultat par des screenshots. 
 
+<img width="1260" height="873" alt="image" src="https://github.com/user-attachments/assets/51a24ffa-7061-4eb6-9ba9-82de286be93e" />
+
+> BO communique avec tout le monde. 
+
 ### 4.2. Exemple du cours théorique
 
 1. Dans cette infrastructure, comment les données sont-elles partagées?  Via des Bind Mounts ou des Volumes?  Pourquoi ? 
