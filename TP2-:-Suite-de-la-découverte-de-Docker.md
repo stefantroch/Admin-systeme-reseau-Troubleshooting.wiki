@@ -97,9 +97,24 @@ networks:
 
 ### 4.2. Exemple du cours théorique
 
+
+<img width="1260" height="694" alt="image" src="https://github.com/user-attachments/assets/21acc6f1-bcf5-45e7-b24e-79e0181223bc" />
+
+
+
 1. Dans cette infrastructure, comment les données sont-elles partagées?  Via des Bind Mounts ou des Volumes?  Pourquoi ? 
+
+Les deux, bind pour la db, volume pour le reste. Bind permet de partager via l'hote la db entre le site et le container de la db
 2. Quels sont les spécificités de chaque container? 
+
 3. Une fois démarrée, l'infrastructure est-elle conforme à ce qui était attendu?  Comment avez-vous pu la valider?  Donnez les commandes utilisées et illustrez le résultat par des screenshots. 
+
+
+> J'ai tenté un ping ca ne marche pas parcontre un inspect permet de voir qu'ils sont tous les deux dans le meme network
+
+<img width="1115" height="100" alt="image" src="https://github.com/user-attachments/assets/c1dd4afb-00a3-4b90-a899-0adbb8acf854" />
+<img width="1000" height="335" alt="image" src="https://github.com/user-attachments/assets/43a96cc2-43db-4cd0-8547-54281bd514a3" />
+
 
 
 ### 4.3. Exemple du tutoriel Docker
